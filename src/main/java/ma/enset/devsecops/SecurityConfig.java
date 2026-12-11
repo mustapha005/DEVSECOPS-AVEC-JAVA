@@ -14,7 +14,7 @@ public class SecurityConfig {
         return http
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/public").permitAll()
-                .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                .requestMatchers("/api/admin/**").authenticated()
                 .anyRequest().denyAll()
             )
             .httpBasic(Customizer.withDefaults())
