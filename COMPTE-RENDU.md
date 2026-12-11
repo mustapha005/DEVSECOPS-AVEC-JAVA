@@ -393,6 +393,29 @@ Lecture de l'historique :
 | #5 | `fix/admin-access` | ajout du workflow CodeQL | SUCCESS | SUCCESS | SAST activé (CodeQL #1 SUCCESS) |
 | #6 | `test/security-regression` | régression volontaire | **FAILURE** | SUCCESS | la gate bloque la régression |
 
+### 11.4 État final des trois branches
+
+État des workflows relevé sur chaque branche à l'issue de l'atelier :
+
+| Workflow | `main` | `fix/admin-access` | `test/security-regression` |
+|---|---|---|---|
+| **DevSecOps** | FAILURE | **SUCCESS** | FAILURE |
+| **CodeQL** | *absent* | **SUCCESS** | SUCCESS |
+
+![État final des branches](docs/captures/08-etat-final-branches.png)
+
+Lecture de ce tableau :
+
+- **`main` est en échec** et c'est le comportement attendu : la branche principale porte
+  encore le code vulnérable d'origine, la Pull Request de correction n'ayant pas été
+  fusionnée. Le workflow CodeQL y est « absent » car il a été ajouté sur la branche de
+  correction. La fusion de `fix/admin-access` fera passer `main` au vert.
+- **`fix/admin-access` est entièrement au vert** : c'est la seule branche fusionnable.
+- **`test/security-regression` reste en échec** sur `ci-tests` : la Security Gate
+  la maintient non fusionnable, ce qui est précisément l'objectif recherché.
+
+---
+
 ---
 
 ## 12. Tableau de synthèse des manipulations
@@ -460,7 +483,7 @@ vulnérabilité est détectée automatiquement et bloque la fusion, ce qui garan
 
 ### Annexe — Nature des captures
 
-Les captures du dossier `docs/captures/` sont le **rendu fidèle de la sortie console réelle**
+Les **huit** captures du dossier `docs/captures/` sont le **rendu fidèle de la sortie console réelle**
 des commandes exécutées (Maven, curl, git) et de l'état réel des exécutions GitHub Actions
 tel que retourné par l'API publique du dépôt. Les captures de l'interface web GitHub
 (onglets *Actions*, *Security*, *Pull requests*, écran de configuration des rulesets) sont
